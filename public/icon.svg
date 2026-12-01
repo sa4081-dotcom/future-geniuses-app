@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="55%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#0EA5E9" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FDE047" />
+      <stop offset="55%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <!-- Safe-zone centered trophy -->
+  <path
+    d="M172 136H340V236C340 288 302 328 256 328C210 328 172 288 172 236V136Z"
+    fill="url(#gold)"
+    stroke="#FFFBEB"
+    stroke-width="14"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M172 164H126C126 214 148 242 172 242"
+    fill="none"
+    stroke="#FDE047"
+    stroke-width="16"
+    stroke-linecap="round"
+  />
+  <path
+    d="M340 164H386C386 214 364 242 340 242"
+    fill="none"
+    stroke="#FDE047"
+    stroke-width="16"
+    stroke-linecap="round"
+  />
+  <path d="M256 328V376" stroke="#FDE047" stroke-width="20" stroke-linecap="round" />
+  <rect x="194" y="376" width="124" height="28" rx="14" fill="#FFFBEB" />
+  <path
+    d="M256 176L271 208L306 213L280 237L287 272L256 255L225 272L232 237L206 213L241 208Z"
+    fill="#FFFBEB"
+  />
+</svg>

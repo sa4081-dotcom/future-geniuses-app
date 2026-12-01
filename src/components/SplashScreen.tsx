@@ -1,5 +1,12 @@
+import { useEffect, useState } from 'react';
+import { X } from 'lucide-react';
 import { Stage } from '../types/quiz';
 import { CreatorFooter } from './CreatorFooter';
+
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
+}
 
 interface SplashScreenProps {
   selectedStage: Stage | null;
@@ -8,6 +15,45 @@ interface SplashScreenProps {
 }
 
 export function SplashScreen({ selectedStage, onSelectStage, onStart }: SplashScreenProps) {
+  const [showInstallModal, setShowInstallModal] = useState(false);
+  const [isStandalone, setIsStandalone] = useState(false);
+  const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
+
+  useEffect(() => {
+    const standalone =
+      window.matchMedia('(display-mode: standalone)').matches ||
+      (window.navigator as unknown as { standalone?: boolean }).standalone === true;
+    setIsStandalone(standalone);
+
+    const handleBeforeInstall = (e: Event) => {
+      e.preventDefault();
+      setDeferredPrompt(e as BeforeInstallPromptEvent);
+    };
+    const handleInstalled = () => {
+      setIsStandalone(true);
+      setDeferredPrompt(null);
+      setShowInstallModal(false);
+    };
+
+    window.addEventListener('beforeinstallprompt', handleBeforeInstall);
+    window.addEventListener('appinstalled', handleInstalled);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', handleBeforeInstall);
+      window.removeEventListener('appinstalled', handleInstalled);
+    };
+  }, []);
+
+  const handleNativeInstall = async () => {
+    if (!deferredPrompt) return;
+    await deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    if (outcome === 'accepted') {
+      setIsStandalone(true);
+      setDeferredPrompt(null);
+      setShowInstallModal(false);
+    }
+  };
+
   return (
     <div className="min-h-screen flex flex-col justify-between bg-gradient-to-br from-violet-100 via-sky-100 to-pink-100 text-slate-900 px-4 py-6 sm:px-6 sm:py-10">
       <div aria-hidden="true" className="h-2" />
@@ -54,7 +100,7 @@ export function SplashScreen({ selectedStage, onSelectStage, onStart }: SplashSc
             عباقرة المستقبل
           </h1>
 
-          <div className="mb-7 space-y-1">
+          <div className="mb-5 space-y-1">
             <p className="font-display text-xl sm:text-2xl lg:text-[1.7rem] font-extrabold text-indigo-900 leading-snug">
               متوسطة الأمير ماجد وابتدائية ابن النفيس
             </p>
@@ -62,6 +108,19 @@ export function SplashScreen({ selectedStage, onSelectStage, onStart }: SplashSc
               محافظة القنفذة
             </p>
           </div>
+
+          {/* Add to Home Screen / Desktop PWA Button */}
+          {!isStandalone && (
+            <div className="mb-6">
+              <button
+                type="button"
+                onClick={() => setShowInstallModal(true)}
+                className="min-h-[46px] px-5 py-2.5 rounded-2xl border-2 border-violet-300 bg-violet-50 hover:bg-violet-100 text-violet-900 font-display text-base sm:text-lg font-bold transition-colors cursor-pointer inline-flex items-center justify-center gap-2 shadow-xs focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-violet-300"
+              >
+                <span>أضف التطبيق لسطح المكتب 📱</span>
+              </button>
+            </div>
+          )}
 
           {/* Stage Selection */}
           <div className="mb-7">
@@ -115,6 +174,75 @@ export function SplashScreen({ selectedStage, onSelectStage, onStart }: SplashSc
       </main>
 
       <CreatorFooter />
+
+      {/* Simple Install Instructions Modal */}
+      {showInstallModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 backdrop-blur-xs p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="install-modal-title"
+          onClick={() => setShowInstallModal(false)}
+        >
+          <div
+            className="w-full max-w-md rounded-3xl bg-white border-2 border-violet-200 p-6 sm:p-7 shadow-2xl text-right"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-3 mb-4 pb-3 border-b border-violet-100">
+              <h2
+                id="install-modal-title"
+                className="font-display text-xl sm:text-2xl font-extrabold text-indigo-950"
+              >
+                أضف التطبيق لسطح المكتب 📱
+              </h2>
+              <button
+                type="button"
+                onClick={() => setShowInstallModal(false)}
+                aria-label="إغلاق"
+                className="w-10 h-10 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 flex items-center justify-center cursor-pointer transition-colors"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="space-y-4 text-base sm:text-lg leading-relaxed text-slate-800">
+              <div className="rounded-2xl bg-sky-50 border border-sky-200 p-4">
+                <p className="font-display font-extrabold text-sky-900 mb-1">للآيفون:</p>
+                <p>
+                  اضغط زر المشاركة ⬆️ في Safari تحت، بعدين اضغط &quot;إضافة إلى الشاشة الرئيسية&quot;
+                  ثم &quot;إضافة&quot;
+                </p>
+              </div>
+
+              <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+                <p className="font-display font-extrabold text-emerald-900 mb-1">للأندرويد:</p>
+                <p>
+                  اضغط الثلاث نقاط ⋮ فوق، بعدين &quot;إضافة إلى الشاشة الرئيسية&quot; أو &quot;تثبيت
+                  التطبيق&quot;
+                </p>
+              </div>
+            </div>
+
+            {deferredPrompt && (
+              <button
+                type="button"
+                onClick={handleNativeInstall}
+                className="mt-4 w-full min-h-[50px] rounded-2xl bg-gradient-to-l from-orange-500 via-amber-400 to-yellow-400 text-slate-950 font-display text-lg font-extrabold border-2 border-orange-400 shadow-md cursor-pointer"
+              >
+                تثبيت التطبيق الآن
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setShowInstallModal(false)}
+              className="mt-4 w-full min-h-[48px] rounded-2xl bg-violet-100 hover:bg-violet-200 text-violet-950 font-display text-lg font-bold transition-colors cursor-pointer"
+            >
+              حسناً، فهمت
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
