@@ -132,4 +132,26 @@ export const CATEGORY_THEMES: Record<CategoryId, CategoryTheme> = {
     numberSelected:
       'bg-gradient-to-br from-rose-500 to-pink-600 border-rose-700 text-white shadow-lg shadow-rose-500/35 ring-2 ring-rose-300',
   },
+  arabic_language: {
+    buttonIdle: 'bg-fuchsia-50 border-fuchsia-300 text-fuchsia-900 hover:bg-fuchsia-100',
+    buttonActive:
+      'bg-gradient-to-l from-fuchsia-500 to-purple-600 border-fuchsia-600 text-white shadow-lg shadow-fuchsia-500/30 ring-2 ring-fuchsia-300',
+    badgeText: 'text-fuchsia-700',
+    cardBorder: 'border-fuchsia-300',
+    numberIdle:
+      'bg-fuchsia-50 border-fuchsia-200 text-fuchsia-900 hover:bg-fuchsia-500 hover:text-white hover:border-fuchsia-600',
+    numberSelected:
+      'bg-gradient-to-br from-fuchsia-500 to-purple-600 border-fuchsia-700 text-white shadow-lg shadow-fuchsia-500/35 ring-2 ring-fuchsia-300',
+  },
+  english: {
+    buttonIdle: 'bg-cyan-50 border-cyan-300 text-cyan-900 hover:bg-cyan-100',
+    buttonActive:
+      'bg-gradient-to-l from-cyan-500 to-teal-600 border-cyan-600 text-white shadow-lg shadow-cyan-500/30 ring-2 ring-cyan-300',
+    badgeText: 'text-cyan-700',
+    cardBorder: 'border-cyan-300',
+    numberIdle:
+      'bg-cyan-50 border-cyan-200 text-cyan-900 hover:bg-cyan-500 hover:text-white hover:border-cyan-600',
+    numberSelected:
+      'bg-gradient-to-br from-cyan-500 to-teal-600 border-cyan-700 text-white shadow-lg shadow-cyan-500/35 ring-2 ring-cyan-300',
+  },
 };

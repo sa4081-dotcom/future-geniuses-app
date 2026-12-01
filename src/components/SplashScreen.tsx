@@ -50,9 +50,18 @@ export function SplashScreen({ selectedStage, onSelectStage, onStart }: SplashSc
             </svg>
           </div>
 
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 py-1 bg-gradient-to-l from-amber-500 via-orange-500 to-yellow-500 bg-clip-text text-transparent drop-shadow-xs">
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-3 py-1 bg-gradient-to-l from-amber-500 via-orange-500 to-yellow-500 bg-clip-text text-transparent drop-shadow-xs">
             عباقرة المستقبل
           </h1>
+
+          <div className="mb-7 space-y-1">
+            <p className="font-display text-xl sm:text-2xl lg:text-[1.7rem] font-extrabold text-indigo-900 leading-snug">
+              متوسطة الأمير ماجد وابتدائية ابن النفيس
+            </p>
+            <p className="font-display text-lg sm:text-xl lg:text-2xl font-bold text-sky-700">
+              محافظة القنفذة
+            </p>
+          </div>
 
           {/* Stage Selection */}
           <div className="mb-7">
