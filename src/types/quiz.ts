@@ -13,7 +13,8 @@ export type CategoryId =
   | 'astronomy'
   | 'sports'
   | 'arabic_language'
-  | 'english';
+  | 'english'
+  | 'digital_skills';
 
 export interface QuestionVariant {
   question: string;

@@ -154,4 +154,15 @@ export const CATEGORY_THEMES: Record<CategoryId, CategoryTheme> = {
     numberSelected:
       'bg-gradient-to-br from-cyan-500 to-teal-600 border-cyan-700 text-white shadow-lg shadow-cyan-500/35 ring-2 ring-cyan-300',
   },
+  digital_skills: {
+    buttonIdle: 'bg-purple-50 border-purple-300 text-purple-900 hover:bg-purple-100',
+    buttonActive:
+      'bg-gradient-to-l from-purple-500 to-indigo-600 border-purple-600 text-white shadow-lg shadow-purple-500/30 ring-2 ring-purple-300',
+    badgeText: 'text-purple-700',
+    cardBorder: 'border-purple-300',
+    numberIdle:
+      'bg-purple-50 border-purple-200 text-purple-900 hover:bg-purple-500 hover:text-white hover:border-purple-600',
+    numberSelected:
+      'bg-gradient-to-br from-purple-500 to-indigo-600 border-purple-700 text-white shadow-lg shadow-purple-500/35 ring-2 ring-purple-300',
+  },
 };

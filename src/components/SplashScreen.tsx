@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import { Stage } from '../types/quiz';
+import { getCachedDeviceCount, syncGlobalDeviceCount } from '../utils/deviceCounter';
 import { CreatorFooter } from './CreatorFooter';
 
 interface BeforeInstallPromptEvent extends Event {
@@ -16,8 +17,24 @@ interface SplashScreenProps {
 
 export function SplashScreen({ selectedStage, onSelectStage, onStart }: SplashScreenProps) {
   const [showInstallModal, setShowInstallModal] = useState(false);
+  const [showTeacherStatsModal, setShowTeacherStatsModal] = useState(false);
   const [isStandalone, setIsStandalone] = useState(false);
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
+  const [deviceCount, setDeviceCount] = useState<number | null>(() => getCachedDeviceCount());
+  const tapCountRef = useRef(0);
+  const lastTapRef = useRef(0);
+
+  useEffect(() => {
+    let mounted = true;
+    syncGlobalDeviceCount().then((count) => {
+      if (mounted && count !== null) {
+        setDeviceCount(count);
+      }
+    });
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   useEffect(() => {
     const standalone =
@@ -51,6 +68,26 @@ export function SplashScreen({ selectedStage, onSelectStage, onStart }: SplashSc
       setIsStandalone(true);
       setDeferredPrompt(null);
       setShowInstallModal(false);
+    }
+  };
+
+  const handleSloganTap = () => {
+    const now = Date.now();
+    if (now - lastTapRef.current > 1800) {
+      tapCountRef.current = 1;
+    } else {
+      tapCountRef.current += 1;
+    }
+    lastTapRef.current = now;
+
+    if (tapCountRef.current >= 5) {
+      tapCountRef.current = 0;
+      setShowTeacherStatsModal(true);
+      syncGlobalDeviceCount().then((count) => {
+        if (count !== null) {
+          setDeviceCount(count);
+        }
+      });
     }
   };
 
@@ -96,13 +133,20 @@ export function SplashScreen({ selectedStage, onSelectStage, onStart }: SplashSc
             </svg>
           </div>
 
-          <p className="font-display text-2xl sm:text-3xl font-extrabold tracking-wide mb-3 bg-gradient-to-l from-amber-500 via-yellow-500 to-amber-600 bg-clip-text text-transparent drop-shadow-xs">
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-2 py-1 text-indigo-950">
+            حصة الانتظار
+          </h1>
+
+          <p
+            onClick={handleSloganTap}
+            className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-wide mb-2 py-0.5 bg-gradient-to-l from-amber-500 via-yellow-500 to-amber-600 bg-clip-text text-transparent drop-shadow-xs select-none"
+          >
             استثمرناها
           </p>
 
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-3 py-1 bg-gradient-to-l from-amber-500 via-orange-500 to-yellow-500 bg-clip-text text-transparent drop-shadow-xs">
+          <p className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight mb-4 py-0.5 bg-gradient-to-l from-amber-500 via-orange-500 to-yellow-500 bg-clip-text text-transparent drop-shadow-xs">
             عباقرة المستقبل
-          </h1>
+          </p>
 
           <div className="mb-5 space-y-1">
             <p className="font-display text-xl sm:text-2xl lg:text-[1.7rem] font-extrabold text-indigo-900 leading-snug">
@@ -240,6 +284,32 @@ export function SplashScreen({ selectedStage, onSelectStage, onStart }: SplashSc
               className="mt-4 w-full min-h-[48px] rounded-2xl bg-violet-100 hover:bg-violet-200 text-violet-950 font-display text-lg font-bold transition-colors cursor-pointer"
             >
               حسناً، فهمت
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Hidden Teacher-Only Stats Modal (opened via 5 rapid taps on 'استثمرناها') */}
+      {showTeacherStatsModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 backdrop-blur-xs p-4"
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setShowTeacherStatsModal(false)}
+        >
+          <div
+            className="w-full max-w-xs rounded-3xl bg-white border-2 border-indigo-200 p-6 shadow-2xl text-center"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <p className="font-display text-2xl font-extrabold text-indigo-950 tabular-nums mb-5">
+              عدد الأجهزة: {deviceCount !== null ? deviceCount : '...'}
+            </p>
+            <button
+              type="button"
+              onClick={() => setShowTeacherStatsModal(false)}
+              className="w-full min-h-[44px] rounded-2xl bg-indigo-100 hover:bg-indigo-200 text-indigo-950 font-display text-base font-bold transition-colors cursor-pointer"
+            >
+              إغلاق
             </button>
           </div>
         </div>

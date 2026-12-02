@@ -125,7 +125,7 @@ export function CategoriesScreen({
             {/* 11 Distinctly Colored Category Buttons */}
             <div className="mb-7">
               <p className="text-base sm:text-lg font-bold text-indigo-900 mb-3">
-                الأقسام (١٣ قسماً)
+                الأقسام (١٤ قسماً)
               </p>
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3">
                 {ALL_CATEGORIES.map((cat) => {
