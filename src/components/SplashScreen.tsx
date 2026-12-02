@@ -96,6 +96,10 @@ export function SplashScreen({ selectedStage, onSelectStage, onStart }: SplashSc
             </svg>
           </div>
 
+          <p className="font-display text-2xl sm:text-3xl font-extrabold tracking-wide mb-3 bg-gradient-to-l from-amber-500 via-yellow-500 to-amber-600 bg-clip-text text-transparent drop-shadow-xs">
+            استثمرناها
+          </p>
+
           <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-3 py-1 bg-gradient-to-l from-amber-500 via-orange-500 to-yellow-500 bg-clip-text text-transparent drop-shadow-xs">
             عباقرة المستقبل
           </h1>
@@ -209,17 +213,14 @@ export function SplashScreen({ selectedStage, onSelectStage, onStart }: SplashSc
               <div className="rounded-2xl bg-sky-50 border border-sky-200 p-4">
                 <p className="font-display font-extrabold text-sky-900 mb-1">للآيفون:</p>
                 <p>
-                  اضغط زر المشاركة ⬆️ في Safari تحت، بعدين اضغط &quot;إضافة إلى الشاشة الرئيسية&quot;
-                  ثم &quot;إضافة&quot;
+                  اضغط زر المشاركة ⬆️ في Safari، بعدين &quot;إضافة إلى الشاشة الرئيسية&quot; ثم
+                  &quot;إضافة&quot;
                 </p>
               </div>
 
               <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
                 <p className="font-display font-extrabold text-emerald-900 mb-1">للأندرويد:</p>
-                <p>
-                  اضغط الثلاث نقاط ⋮ فوق، بعدين &quot;إضافة إلى الشاشة الرئيسية&quot; أو &quot;تثبيت
-                  التطبيق&quot;
-                </p>
+                <p>اضغط الثلاث نقاط ⋮، بعدين &quot;إضافة إلى الشاشة الرئيسية&quot;</p>
               </div>
             </div>
 
